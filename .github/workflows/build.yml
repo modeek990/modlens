@@ -24,8 +24,8 @@ jobs:
         include:
           - { os: windows-latest, name: windows }   # ModLens-<v>-Setup.exe
           - { os: ubuntu-22.04,   name: linux }     # modlens_<v>_amd64.deb
-          - { os: macos-14,       name: macos-arm } # Apple Silicon .dmg
-          - { os: macos-13,       name: macos-intel } # Intel .dmg
+          - { os: macos-latest,     name: macos-arm }   # Apple Silicon .dmg
+          - { os: macos-15-intel,   name: macos-intel } # Intel .dmg
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -43,7 +43,8 @@ jobs:
           path: installers/*
 
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    # publish whatever installers were built, even if one OS failed
+    if: always() && startsWith(github.ref, 'refs/tags/v') && needs.installers.result != 'cancelled'
     needs: installers
     runs-on: ubuntu-latest
     permissions: { contents: write }
