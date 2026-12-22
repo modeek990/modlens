@@ -15,6 +15,21 @@ Developed by **Eng. Mohammad Aldeek** · **Energy Tracks**
 
 MIT licensed. No accounts, no license keys, no telemetry.
 
+
+## Screenshots
+
+**Modbus poll windows** (per-cell formats, tag names, live traffic)
+
+![Modbus](docs/screenshots/modbus.png)
+
+**BACnet device browser** (energy meter over BACnet/IP or MS/TP)
+
+![BACnet](docs/screenshots/bacnet.png)
+
+**Connection setup**
+
+![Connection](docs/screenshots/connection.png)
+
 ## Features
 
 **Modbus**
