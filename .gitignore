@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+.venv/
+*.mlp
+installers/
+packaging/build/
+*.egg-info/

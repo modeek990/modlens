@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "modlens"
+version = "0.1.0"
+description = "Free, open-source Modbus (RTU/ASCII/TCP) and BACnet (IP & MS/TP) master and poll tool"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Eng. Mohammad Aldeek" }]
+maintainers = [{ name = "Energy Tracks" }]
+requires-python = ">=3.9"
+dependencies = ["PySide6>=6.6", "pymodbus[serial]>=3.6,<4", "pyserial>=3.5", "openpyxl>=3.1"]
+keywords = ["modbus", "bacnet", "mstp", "rs485", "scada", "plc", "hvac", "bms"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: System :: Networking :: Monitoring",
+]
+
+[project.scripts]
+modlens = "modlens.__main__:main"
+
+[tool.setuptools.package-data]
+modlens = ["assets/*.png"]
+
+[tool.setuptools.packages.find]
+include = ["modlens*"]

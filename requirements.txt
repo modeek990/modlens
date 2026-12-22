@@ -1,0 +1,4 @@
+PySide6>=6.6
+pymodbus[serial]>=3.6,<4
+pyserial>=3.5
+openpyxl>=3.1

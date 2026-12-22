@@ -1,0 +1,55 @@
+name: build
+
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -r requirements.txt pytest
+      - run: pytest -q tests
+
+  installers:
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, name: windows }   # ModLens-<v>-Setup.exe
+          - { os: ubuntu-22.04,   name: linux }     # modlens_<v>_amd64.deb
+          - { os: macos-14,       name: macos-arm } # Apple Silicon .dmg
+          - { os: macos-13,       name: macos-intel } # Intel .dmg
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Linux packages
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libxcb-cursor0 libxkbcommon-x11-0 libegl1 dpkg-dev
+      - run: pip install -r requirements.txt pyinstaller pillow
+      - run: python packaging/build_installer.py
+        env: { QT_QPA_PLATFORM: offscreen }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ModLens-${{ matrix.name }}
+          path: installers/*
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: installers
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: installers, merge-multiple: true }
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: installers/*
